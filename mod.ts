@@ -154,22 +154,22 @@ export function floatingAttributes(floating: FloatingWidget): Record<string, str
   return attrs;
 }
 
-// The few parts of Lume's Site and DOM this plugin uses (Lume 3 on Deno and Lume 4 on Node).
-interface El {
+/** The few parts of Lume's Site and DOM this plugin uses (Lume 3 on Deno and Lume 4 on Node). */
+export interface El {
   setAttribute(name: string, value: string): void;
   getAttribute(name: string): string | null;
 }
-interface Doc {
+export interface Doc {
   querySelector(selector: string): El | null;
   createElement(tag: string): El;
   body: { appendChild(node: unknown): unknown } | null;
 }
-interface Page {
+export interface Page {
   sourcePath?: string;
   outputPath?: string;
   document?: Doc;
 }
-interface Site {
+export interface Site {
   component(context: string, component: { name: string; render: (props: WidgetProps) => string }): unknown;
   filter(name: string, fn: (value: unknown, ...args: unknown[]) => string): unknown;
   process(exts: string[], fn: (pages: Page[]) => void | Promise<void>): unknown;
@@ -200,7 +200,7 @@ export function addLoader(document: Doc, floating?: Record<string, string>): boo
 }
 
 /** The Lume plugin. */
-export default function gradesReviews(options: Options = {}) {
+export default function gradesReviews(options: Options = {}): (site: Site) => void {
   // Checked here, so a wrong setting stops the build with a clear message.
   const floating = options.floating ? floatingAttributes(options.floating) : undefined;
   const context = options.name ?? "grades";

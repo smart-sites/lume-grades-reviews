@@ -61,23 +61,24 @@ export interface Options {
 export declare function renderWidget(props?: WidgetProps): string;
 /** The loader script's data attributes for a floating widget. */
 export declare function floatingAttributes(floating: FloatingWidget): Record<string, string>;
-interface El {
+/** The few parts of Lume's Site and DOM this plugin uses (Lume 3 on Deno and Lume 4 on Node). */
+export interface El {
     setAttribute(name: string, value: string): void;
     getAttribute(name: string): string | null;
 }
-interface Doc {
+export interface Doc {
     querySelector(selector: string): El | null;
     createElement(tag: string): El;
     body: {
         appendChild(node: unknown): unknown;
     } | null;
 }
-interface Page {
+export interface Page {
     sourcePath?: string;
     outputPath?: string;
     document?: Doc;
 }
-interface Site {
+export interface Site {
     component(context: string, component: {
         name: string;
         render: (props: WidgetProps) => string;
@@ -89,4 +90,3 @@ interface Site {
 export declare function addLoader(document: Doc, floating?: Record<string, string>): boolean;
 /** The Lume plugin. */
 export default function gradesReviews(options?: Options): (site: Site) => void;
-export {};
