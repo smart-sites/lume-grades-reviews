@@ -6,6 +6,7 @@
   "publish": {
     "include": ["mod.ts", "README.md", "LICENSE"]
   },
+  "nodeModulesDir": "auto",
   "compilerOptions": { "lib": ["deno.ns", "dom", "esnext"] },
   "exclude": ["node_modules", "_site-test-1", "_site-test-2", "_site-deno"]
 }
