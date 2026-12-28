@@ -1,8 +1,8 @@
 name: Publish to JSR
 
+# Started by hand once the JSR package exists (PUBLISH.md): gh workflow run publish.yml --ref v0.1.0
 on:
-  push:
-    tags: ["v*"]
+  workflow_dispatch:
 
 jobs:
   publish:
@@ -15,6 +15,6 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - name: Tag must match deno.json
+      - name: Must run on the tag that matches deno.json
         run: test "v$(jq -r .version deno.json)" = "${GITHUB_REF_NAME}"
       - run: deno publish

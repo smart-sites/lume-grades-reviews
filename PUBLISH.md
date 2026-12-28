@@ -15,11 +15,15 @@ Nothing has been published yet. `deno publish --dry-run` runs in CI on every pus
 
 ## Release
 
+The tag `v0.1.0` already exists (it also serves the GitHub and jsDelivr installs). After steps 1 to 4:
+
 ```sh
-git tag -a v0.1.0 -m v0.1.0 && git push origin v0.1.0
+gh workflow run publish.yml -R smart-sites/lume-grades-reviews --ref v0.1.0
 ```
 
-The workflow checks the tag matches `deno.json` and runs `deno publish`.
+(or Actions > Publish to JSR > Run workflow > Use workflow from: Tags: v0.1.0). The workflow checks the tag
+matches `deno.json` and runs `deno publish`. Later versions: bump `version` in `deno.json` and `package.json`,
+`npm run build`, commit, tag `vX.Y.Z`, push, run the workflow on that tag.
 
 After it is live, add to the README install section:
 - Lume 3: `import gradesReviews from "jsr:@grades/lume-reviews@0.1";`
