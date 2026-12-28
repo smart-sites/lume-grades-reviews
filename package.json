@@ -1,0 +1,24 @@
+{
+  "name": "lume-grades-reviews",
+  "version": "0.1.0",
+  "description": "Grades.com review widgets for Lume: rating badge, carousel, grid and list of Google reviews and more, written at build time.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://www.grades.com",
+  "repository": { "type": "git", "url": "git+https://github.com/smart-sites/lume-grades-reviews.git" },
+  "keywords": ["lume", "lume-plugin", "reviews", "google-reviews", "review-widget", "grades.com"],
+  "exports": {
+    ".": { "types": "./dist/mod.d.ts", "import": "./dist/mod.js" }
+  },
+  "files": ["dist/mod.js", "dist/mod.d.ts", "README.md", "LICENSE"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc mod.ts --target es2022 --module nodenext --strict --declaration --outDir dist",
+    "test": "node --test mod_test.ts",
+    "test:site": "node test-site.mjs"
+  },
+  "devDependencies": {
+    "@lumeland/lume": "4.0.3",
+    "typescript": "5.9.3"
+  }
+}

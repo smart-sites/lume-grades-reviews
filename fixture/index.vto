@@ -1,0 +1,8 @@
+---
+title: Home
+---
+<html><head><title>Home</title></head><body>
+<h1>What customers say</h1>
+{{ comp.grades.reviews({ widget: "w_home", theme: "dark" }) }}
+<p>Rated {{ { key: "gk_pub_demo", type: "pill" } |> gradesReviews }} on Grades.com</p>
+</body></html>

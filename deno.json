@@ -1,0 +1,11 @@
+{
+  "name": "@grades/lume-reviews",
+  "version": "0.1.0",
+  "license": "MIT",
+  "exports": "./mod.ts",
+  "publish": {
+    "include": ["mod.ts", "README.md", "LICENSE"]
+  },
+  "compilerOptions": { "lib": ["deno.ns", "dom", "esnext"] },
+  "exclude": ["node_modules", "_site-test-1", "_site-test-2", "_site-deno"]
+}

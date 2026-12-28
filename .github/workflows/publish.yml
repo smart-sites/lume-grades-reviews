@@ -1,0 +1,20 @@
+name: Publish to JSR
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # JSR checks this token; no secret is stored
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Tag must match deno.json
+        run: test "v$(jq -r .version deno.json)" = "${GITHUB_REF_NAME}"
+      - run: deno publish
